@@ -1,11 +1,6 @@
-using NUnit.Framework.Interfaces;
-using NUnit.Framework.Internal.Execution;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.InputSystem.XR.Haptics;
-using UnityEngine.UI;
+using UnityEngine.UI;   
 using static GameManager;
 
 public class InventoryManager: MonoBehaviour
@@ -33,7 +28,7 @@ public class InventoryManager: MonoBehaviour
     float slotwidth=-1;
 
 
-    private void Awake()
+    public void Awake()
     {
         instance = this;
         inventorySlots = new InventorySlot[inventorydimensions.x, inventorydimensions.y];
@@ -60,7 +55,7 @@ public class InventoryManager: MonoBehaviour
         }
     }
 
-    private void Start()
+    public void Start()
     {
         foreach (Image slotImage in inventoryImageSlots)
         {
@@ -183,8 +178,15 @@ public class InventoryManager: MonoBehaviour
             Vector2Int index = PosToSlotObject(data.position);
             if (index == new Vector2Int(-1, -1)) return;
             InventorySlot pressedslot = inventorySlots[index.x,index.y];
-            pressedslot.itemDataSlot.OnUse();
-            if (pressedslot.itemDataSlot.Consumedonuse) RemoveItem(index);
+            print(index);
+            if (!pressedslot.isEmpty)
+            {
+                
+                print("Clicked slot is occupied");
+                pressedslot.itemDataSlot.OnUse();
+                if (pressedslot.itemDataSlot.Consumedonuse) RemoveItem(index);
+            }
+            else print("Clicked Slot is empty");
         }
     }
 
@@ -225,6 +227,7 @@ public class InventoryManager: MonoBehaviour
 
     void ShowInventory()
     {
+        if (forceshowinventory) return;
         if (Input.GetKey(KeyCode.Tab)&& Instance.CurrentState == GameState.Playing)
         {
             Instance.ChangeState(GameState.Inventory);
@@ -237,6 +240,16 @@ public class InventoryManager: MonoBehaviour
                 StopDrag();
             }
 
+        }
+    }
+    bool forceshowinventory = false;
+    public void ForceSetShowInventory(bool showInventory)
+    {
+        Instance.ChangeState( showInventory ? GameState.Inventory : GameState.Playing);
+        forceshowinventory = showInventory;
+        if (isDragging)
+        {
+            StopDrag();
         }
     }
 
@@ -333,7 +346,7 @@ public class InventoryManager: MonoBehaviour
                 InventorySlot slot = inventorySlots[x, y];
                 if (!slot.isEmpty)
                 {
-                    inventoryImageSlots[x, y].sprite = inventorySlots[x, y].itemDataSlot.ItemImage;
+                    inventoryImageSlots[x, y].sprite = inventorySlots[x, y].itemDataSlot.ItemImage; 
                     inventoryImageSlots[x, y].color = new Color(1,1,1, 1);
                 }
                 else

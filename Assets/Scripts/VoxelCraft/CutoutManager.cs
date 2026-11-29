@@ -8,7 +8,7 @@ public class CutoutManager : MonoBehaviour
     [SerializeField] public VoxelCut cuttingboard;
     [SerializeField] GameObject CuttingBoardPrefab;
 
-    [SerializeField] Timer timer;
+    [SerializeField] public Timer timer;
     [SerializeField] public Camera cutcamera;
 
     public GameObject finalCutout;
