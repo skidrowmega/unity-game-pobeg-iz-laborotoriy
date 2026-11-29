@@ -75,7 +75,6 @@ public class DialogueBox : MonoBehaviour
             if (text.text == lines[Index])
             {
                 NextLine();
-                
             }
             else
             {
@@ -119,7 +118,6 @@ public class DialogueBox : MonoBehaviour
         {
             callbackactions.Pop()();
         }
-        //Destroy(gameObject);
     }
 
     IEnumerator TypeLine()
@@ -128,7 +126,7 @@ public class DialogueBox : MonoBehaviour
         {
             text.text += line;
             audioSource.PlayOneShot(sound);
-            yield return new WaitForSeconds(textspeed);
+            yield return new WaitForSecondsRealtime(textspeed);
             audioSource.Stop();
         }
         FrogStopTalking();
@@ -152,8 +150,10 @@ public class DialogueBox : MonoBehaviour
 
     private void OnDialogEnd()
     {
+        if (routine != null) StopCoroutine(routine);
+        InDialogue = false;
         FrogStopTalking();
         SendCallback();
-        InDialogue = false;
+        
     }
 }
