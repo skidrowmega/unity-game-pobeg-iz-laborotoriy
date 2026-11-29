@@ -810,7 +810,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2191148630236221920
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1178,12 +1178,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2217263920530887421}
-  - {fileID: 6342868715624427832}
   - {fileID: 2064800197576592251}
   - {fileID: 4365579794801482213}
   - {fileID: 7708095974972050885}
   - {fileID: 7248464969292026859}
   - {fileID: 5881466310825296571}
+  - {fileID: 6342868715624427832}
   - {fileID: 9042308181244019217}
   - {fileID: 2191148630236221920}
   - {fileID: 3497413457632986140}
@@ -1504,7 +1504,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3497413457632986140
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3805,7 +3805,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &9042308181244019217
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4315,6 +4315,7 @@ MonoBehaviour:
   textspeed: 0.08
   sound: {fileID: 8300000, guid: 9ba0e75f2452b8446993f40149afbbfe, type: 3}
   text: {fileID: 6740756806089214746}
+  FrogBehavior: {fileID: 0}
 --- !u!82 &4168863518667521654
 AudioSource:
   m_ObjectHideFlags: 0
