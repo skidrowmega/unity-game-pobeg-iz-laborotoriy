@@ -84,9 +84,10 @@ public class PECHKAANIMATION : TriggerAction
                     dialog.AddCallback(() => { InventoryManager.instance.ForceSetShowInventory(true); });
                     dialog.InitiateDialog(ParseLines(frogdialog.GetDialogStreamById("cuttingexplaining")));
                     dialog.AddCallback(() => { tutorialarrows.instance.StartPointingEvent(InventoryArrows); });
-                    tutorialarrows.instance.AddCallback(() => { InventoryManager.instance.enabled = true; });
-                    InventoryManager.instance.enabled = false;
+                    tutorialarrows.instance.AddCallback(() => { InventoryManager.instance.AllowUse = true; });
+                    InventoryManager.instance.AllowUse = false;
                     InventoryManager.instance.AddItem(VESLOLOG);// СЮДА БРЕВНО СУВАТЬ
+
                     CutoutManager.instance.cuttingboard.Timer = 1000000;
                     StartCoroutine(EventListener(
                         () =>

@@ -133,7 +133,7 @@ public class InventoryManager: MonoBehaviour
     RectTransform beingdragged = null;
     Vector3 startposition;
     private Sprite emptybackground;
-
+    public bool AllowUse = true;
     public void OnPointerDown(PointerEventData data)
     {
         if (data.button == PointerEventData.InputButton.Left)
@@ -173,7 +173,8 @@ public class InventoryManager: MonoBehaviour
             }
             
         }
-        if (data.button == PointerEventData.InputButton.Right)
+        
+        if (data.button == PointerEventData.InputButton.Right && AllowUse)
         {
             Vector2Int index = PosToSlotObject(data.position);
             if (index == new Vector2Int(-1, -1)) return;
