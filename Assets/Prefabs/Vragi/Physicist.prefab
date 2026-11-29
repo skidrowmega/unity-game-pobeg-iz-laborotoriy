@@ -120,9 +120,11 @@ MonoBehaviour:
   StanFireTime: 0.3
   nextAttackStanTime: 0
   RadiusStan: 2.5
+  stunEffectPrefab: {fileID: 1640317454145089731, guid: 93474843c72e2584da6b6906f1f422c8, type: 3}
   GravPushFollowTime: 1
   GravPushFireTime: 0.5
   nextAttackGravTime: 0
+  gravPushRocksPrefab: {fileID: 334016598597827921, guid: 1e819216b1676de4f9b98c1ea1259645, type: 3}
 --- !u!114 &529354644572707121
 MonoBehaviour:
   m_ObjectHideFlags: 0

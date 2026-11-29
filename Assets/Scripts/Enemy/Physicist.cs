@@ -19,6 +19,7 @@ public class Physicist: EnemyAll
     [SerializeField] float StanFireTime = 0.3f;
     [SerializeField] float nextAttackStanTime = 0f;
     [SerializeField] float RadiusStan = 10f;
+    [SerializeField] GameObject stunEffectPrefab;
 
     float StanTime;
     float ReloadStan;
@@ -31,6 +32,7 @@ public class Physicist: EnemyAll
     [SerializeField] float GravPushFollowTime = 1f;
     [SerializeField] float GravPushFireTime = 0.5f;
     [SerializeField] float nextAttackGravTime = 0f;
+    [SerializeField] GameObject gravPushRocksPrefab;
 
     public override void Initialize()
     {
@@ -103,8 +105,13 @@ public class Physicist: EnemyAll
                 agent.ResetPath();
             animator.Play("Stan");
             nextAttackStanTime = Time.time + ReloadStan;
-            StartCoroutine(StanTimer());
+            Invoke(nameof(StartStanTimerCorutine), 1f);
         }
+    }
+
+    public void StartStanTimerCorutine() 
+    {
+        StartCoroutine(StanTimer());
     }
     public void Stan(Vector3 stunposition)
     {
@@ -124,8 +131,13 @@ public class Physicist: EnemyAll
         Vector3 levelposenemy = transform.position;
         levelposplayer.y = levelposenemy.y;
         Vector3 lookingatplayer = (levelposplayer - levelposenemy).normalized;
-        Vector3 BoxPosition = Vector3.Lerp( (lookingatplayer)*BoxLength/2+transform.position,transform.position,0.5f);
-        BoxPosition.y = transform.position.y-transform.localScale.y/2+.1f;
+        float groundY = transform.position.y + 0.05f;
+        if (Physics.Raycast(transform.position + Vector3.up * 1.5f, Vector3.down, out RaycastHit hit, 10f))
+        {
+            groundY = hit.point.y + 0.05f;
+        }
+        Vector3 BoxPosition = Vector3.Lerp((lookingatplayer) * BoxLength / 2 + transform.position, transform.position, 0.5f);
+        BoxPosition.y = groundY;
         GameObject Box = Instantiate(CubeVisual, BoxPosition, Quaternion.LookRotation(lookingatplayer));
         Vector3 newboxscale = Box.transform.localScale;
         newboxscale.z = BoxLength;
@@ -150,9 +162,12 @@ public class Physicist: EnemyAll
                 levelposplayer.y = levelposenemy.y;
                 lookingatplayer = (levelposplayer - levelposenemy).normalized;
                 BoxColor.color = Color.Lerp(startColor, targetColor, elapsed / GravPushFollowTime);
-
+                if (Physics.Raycast(transform.position + Vector3.up * 1.5f, Vector3.down, out hit, 10f))
+                {
+                    groundY = hit.point.y + 0.05f;
+                }
                 BoxPosition = Vector3.Lerp((lookingatplayer) * BoxLength + transform.position, transform.position, 0.5f);
-                BoxPosition.y = transform.position.y - transform.localScale.y / 2 + .1f;
+                BoxPosition.y = groundY;
 
                 Box.transform.position = BoxPosition;
                 Box.transform.rotation = Quaternion.LookRotation(lookingatplayer);
@@ -165,6 +180,13 @@ public class Physicist: EnemyAll
         BoxColor.color = Color.Lerp(startColor, targetColor, 1);
         yield return new WaitForSeconds(GravPushFireTime);
         GravitationalPush(BoxPosition,Box.transform.localScale,Box.transform.rotation);
+        if (gravPushRocksPrefab != null)
+        {
+            Vector3 spawnPos = transform.position + lookingatplayer * 1.5f;
+            spawnPos.y = transform.position.y + 0.05f;
+
+            Instantiate(gravPushRocksPrefab, spawnPos, Quaternion.LookRotation(lookingatplayer));
+        }
         Invoke(nameof(ResetAttack), AttackDuration);
         Destroy(Box);
 
@@ -173,7 +195,14 @@ public class Physicist: EnemyAll
     IEnumerator StanTimer()
     {
         Vector3 AreaPosition = player.transform.position;
-        AreaPosition.y = transform.position.y - transform.localScale.y / 2 + .1f;
+        if (Physics.Raycast(player.transform.position + Vector3.up * 1.5f, Vector3.down, out RaycastHit hit, 10f))
+        {
+            AreaPosition = hit.point + Vector3.up * 0.05f;
+        }
+        else
+        {
+            AreaPosition.y = transform.position.y + 0.05f;
+        }
         GameObject Area = Instantiate(areaVisual, AreaPosition, transform.rotation);
         Area.transform.localScale = new Vector3(RadiusStan*2, 1f, RadiusStan*2);
         SpriteRenderer AreaColor = Area.GetComponentInChildren<SpriteRenderer>();
@@ -198,6 +227,10 @@ public class Physicist: EnemyAll
         AreaColor.color = Color.Lerp(startColor, targetColor, 1);
         yield return new WaitForSeconds(StanFireTime);
         Stan(AreaPosition);
+        if (stunEffectPrefab != null)
+        {
+            Instantiate(stunEffectPrefab, AreaPosition, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
+        }
         Invoke(nameof(ResetAttack),AttackDuration);
         Destroy(Area);
     }
