@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b50d70f92b2d24fbe23f33ee60682b, type: 3}
   m_Name: HeavyHide
   m_EditorClassIdentifier: Assembly-CSharp::Amulet1
-  ID: 1
+  ID: amulet:heavyhide
   amuletName: "\u0422\u044F\u0436\u0451\u043B\u0430\u044F \u0448\u043A\u0443\u0440\u0430"
   amuletDescription: "\u0422\u044F\u0436\u0451\u043B\u0430\u044F \u0448\u043A\u0443\u0440\u0430
     \u043D\u0435 \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u043F\u0438\u0442\u044B\u0432\u0430\u0435\u0442
