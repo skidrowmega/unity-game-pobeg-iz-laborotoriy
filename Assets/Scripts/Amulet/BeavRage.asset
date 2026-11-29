@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edf9c3a620c8845438c0da58e0dac463, type: 3}
   m_Name: BeavRage
   m_EditorClassIdentifier: Assembly-CSharp::Amulet3
-  ID: 3
+  ID: amulet:beavrage
   amuletName: "\u0411\u043E\u0431\u0440\u044F\u0440\u043E\u0441\u0442\u044C"
   amuletDescription: "\u0412\u0441\u0451 \u043F\u0440\u043E\u0441\u0442\u043E: \u0431\u043E\u0431\u0440\u0430
     \u0431\u044C\u044E\u0442 - \u0435\u043C\u0443 \u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F,
@@ -22,7 +22,7 @@ MonoBehaviour:
     \u043E\u043D \u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u044F
     \u0441\u0438\u043B\u044C\u043D\u0435\u0435."
   amuletImage: {fileID: -770027764, guid: 02d0897caa18541409d4ddbe165f55fc, type: 3}
-  resistBuff: 0.9
+  resistBuff: 0.7
   damageMeleeBuff: 0.1
-  damageRangedBuff: 0.1
+  damageRangedBuff: 0.3
   DamageForHitpointBuff: 1

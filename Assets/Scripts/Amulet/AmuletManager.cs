@@ -51,7 +51,7 @@ public class AmuletManager : MonoBehaviour
     {
         foreach (AmuletSO amulet in equippedAmulets)
         {
-            if (amuletdata.amuletName == amulet.amuletName)
+            if (amuletdata.ID == amulet.ID)
             {
                 return true;
             }
@@ -59,7 +59,7 @@ public class AmuletManager : MonoBehaviour
         return false;
     }
 
-    public AmuletSO GetAmuletById(int targetId)
+    public AmuletSO GetAmuletById(string targetId)
     {
         AmuletSO foundamulet = Array.Find(AllAmulets, item => item != null && item.ID == targetId);
         return foundamulet;
@@ -97,7 +97,7 @@ public class AmuletManager : MonoBehaviour
 
     public int GetPriceWithDiscount(int basePrice)
     {
-        if (IsAmuletOnBobr(GetAmuletById(0)))
+        if (IsAmuletOnBobr(GetAmuletById("amulet:agressivetrading")))
         {
             foreach (AggressiveTradingAmulet amulet in equippedAmulets.OfType<AggressiveTradingAmulet>())
             {
@@ -109,7 +109,7 @@ public class AmuletManager : MonoBehaviour
 
     public float GetDurabilityWithAmulet(float baseDurebility)
     {
-        if (IsAmuletOnBobr(GetAmuletById(6)))
+        if (IsAmuletOnBobr(GetAmuletById("amulet:salivashield")))
         {
             foreach (SalivaShieldAmulet amulet in equippedAmulets.OfType<SalivaShieldAmulet>())
             {
@@ -121,7 +121,7 @@ public class AmuletManager : MonoBehaviour
 
     public void AttackSplinter()
     {
-        if (IsAmuletOnBobr(GetAmuletById(7)))
+        if (IsAmuletOnBobr(GetAmuletById("amulet:splinterhurricane")))
         {
             foreach (SplinterHurricaneAmulet amulet in equippedAmulets.OfType<SplinterHurricaneAmulet>())
             {
@@ -131,7 +131,7 @@ public class AmuletManager : MonoBehaviour
     }
     public float GetMoreTime(float time)
     {
-        if (IsAmuletOnBobr(GetAmuletById(10)))
+        if (IsAmuletOnBobr(GetAmuletById("amulet:mesmerizingcrunch")))
         {
             foreach (MesmerizingCrunchAmulet amulet in equippedAmulets.OfType<MesmerizingCrunchAmulet>())
             {
@@ -143,7 +143,7 @@ public class AmuletManager : MonoBehaviour
 
     public float GetDamageForHitpointBuff(float baseDamage)
     {
-        if (IsAmuletOnBobr(GetAmuletById(3)))
+        if (IsAmuletOnBobr(GetAmuletById("amulet:beavrage")))
         {
             foreach (BeavRage amulet in equippedAmulets.OfType<BeavRage>())
             {
@@ -155,7 +155,7 @@ public class AmuletManager : MonoBehaviour
 
     public void CreateNuclearCrunch(float Damage)
     {
-        if (IsAmuletOnBobr(GetAmuletById(5)))
+        if (IsAmuletOnBobr(GetAmuletById("amulet:nuclearcrunch")))
         {
             foreach (NuclearCrunchAmulet amulet in equippedAmulets.OfType<NuclearCrunchAmulet>())
             {
@@ -167,7 +167,7 @@ public class AmuletManager : MonoBehaviour
 
     public void CreateExplosionWithDodge()
     {
-        if (IsAmuletOnBobr(GetAmuletById(11)))
+        if (IsAmuletOnBobr(GetAmuletById("amulet:taildropper")))
         {
             foreach (TailDropper amulet in equippedAmulets.OfType<TailDropper>())
             {
