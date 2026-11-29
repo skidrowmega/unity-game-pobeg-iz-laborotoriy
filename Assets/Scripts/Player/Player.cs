@@ -17,13 +17,13 @@ public class Player : Entity
     Animator animator;
     public WeaponMelee currentweapon;
     public WeaponRanged currentgun;
-    public float parrycooldown=3;
+    public float parrycooldown = 3;
     float lastparry;
     public float dodgecooldown = 3;
     float lastdodge;
-    public bool IsDodging=false;
+    public bool IsDodging = false;
     bool DodgeReady = true;
-    [SerializeField] float DodgeCooldown=.7f;
+    [SerializeField] float DodgeCooldown = .7f;
     public float DodgeDistance = 15;
     public float DodgeTime = 0.2f;
 
@@ -31,7 +31,7 @@ public class Player : Entity
 
     [SerializeField] private GameObject grenadeprefab;
     [SerializeField] private GameObject explosionEffectPrefab;
-    [SerializeField] public float BasicFlightTime= 1f;
+    [SerializeField] public float BasicFlightTime = 1f;
     [SerializeField] private float GrenadeArcHeight = 3.5f;
     [SerializeField] private float GrenadeExplosionRadius = 3f;
     [SerializeField] private float GrenadeDamage = 50f;
@@ -45,7 +45,7 @@ public class Player : Entity
     private void Awake()
     {
         player = this;
-        animator= GetComponentInChildren<Animator>();
+        animator = GetComponentInChildren<Animator>();
         lastparry = -parrycooldown;
         DontDestroyOnLoad(gameObject);
         baseSpeed = Speed;
@@ -80,9 +80,9 @@ public class Player : Entity
             return;
         }
         if (!Input.GetMouseButtonDown(0)) return;
-        if (Input.GetMouseButtonDown(0)) 
+        if (Input.GetMouseButtonDown(0))
         {
-            if (animator.GetCurrentAnimatorStateInfo(1).IsName("Default")) 
+            if (animator.GetCurrentAnimatorStateInfo(1).IsName("Default"))
             {
                 animator.Play("Udar");
                 StartCoroutine(MeleeAttackLoop(/*animator.GetCurrentAnimatorStateInfo(1).length*/0.2f));// сделать чтобы время когда бить стало меньше
@@ -131,24 +131,25 @@ public class Player : Entity
     {
         float MoveX = Input.GetAxis("Horizontal");
         float MoveZ = Input.GetAxis("Vertical");
-        
-        if ( (MoveX != 0 || MoveZ != 0) && !IsStunned) {
+
+        if ((MoveX != 0 || MoveZ != 0) && !IsStunned)
+        {
             if (Input.GetKey(KeyCode.LeftShift))
             {
-                if(!isRun)StartSprintingSound();
+                if (!isRun) StartSprintingSound();
                 Speed = 1.5f * baseSpeed;
                 isRun = true;
             }
             else
             {
-                if(isRun)StopSprintingSound();
-                
+                if (isRun) StopSprintingSound();
+                StartPlayingWalkingSound();
                 Speed = baseSpeed;
                 isRun = false;
             }
             animator.SetBool("isRun", isRun);
-            StartPlayingWalkingSound();
-            
+
+
             animator.SetBool("isWalking", true);
             Vector3 Direction = new Vector3(MoveX, 0, MoveZ).normalized;
             float Dot = Vector3.Dot(Direction, transform.right);
@@ -165,10 +166,10 @@ public class Player : Entity
             bool ishitX = Physics.Raycast(transform.position, new Vector3(MoveX, 0, 0).normalized, out HitinfoX, .5f);
             bool ishitZ = Physics.Raycast(transform.position, new Vector3(0, 0, MoveZ).normalized, out HitinfoZ, .5f);
             if (ishitX &&
-                HitinfoX.collider.attachedRigidbody==null
+                HitinfoX.collider.attachedRigidbody == null
                 ) MoveX = 0;
             if (ishitZ &&
-                HitinfoZ.collider.attachedRigidbody==null
+                HitinfoZ.collider.attachedRigidbody == null
                 ) MoveZ = 0;
             Vector3 moveDirection = new Vector3(MoveX, 0, MoveZ).normalized;
             Vector3 newpos = new Vector3(MoveX, 0, MoveZ).normalized * Speed * Time.deltaTime;
@@ -180,6 +181,7 @@ public class Player : Entity
             animator.SetBool("isRun", false);
             animator.SetBool("isWalking", false);
             animator.SetBool("isWalkingBack", false);
+            StopSprintingSound();
             StopPlayingWalkingSound();
         }
     }
@@ -188,27 +190,30 @@ public class Player : Entity
     [SerializeField] AudioClip sprintingclip;
     [SerializeField] AudioClip walkingclip;
 
-    int WalkingSoundTime=0;
+    int WalkingSoundTime = 0;
+    int SprintingSoundTime = 0;
 
     void StartPlayingWalkingSound()
     {
-        walkingsoundsource.loop=true;
+        walkingsoundsource.loop = true;
         if (!walkingsoundsource.isPlaying)
         {
+            if (walkingsoundsource.clip != walkingclip) walkingsoundsource.clip = walkingclip;
             walkingsoundsource.Play();
             walkingsoundsource.timeSamples = WalkingSoundTime;
         }
+        
     }
     void StopPlayingWalkingSound()
     {
         walkingsoundsource.loop = false;
 
-        if (walkingsoundsource.isPlaying)
+        if (walkingsoundsource.isPlaying&&walkingsoundsource.clip==walkingclip)
         {
             WalkingSoundTime = walkingsoundsource.timeSamples;
             walkingsoundsource.Stop();
         }
-        
+        StopSprintingSound();
     }
     void StartSprintingSound()
     {
@@ -216,18 +221,20 @@ public class Player : Entity
         if (walkingsoundsource.clip != sprintingclip)
         {
             walkingsoundsource.clip = sprintingclip;
-            walkingsoundsource.timeSamples = Mathf.RoundToInt(walkingsoundsource.timeSamples / 1.5f);
         }
         if (!walkingsoundsource.isPlaying)
+        {
             walkingsoundsource.Play();
+            walkingsoundsource.timeSamples = SprintingSoundTime;
+        }
     }
     void StopSprintingSound()
     {
-        walkingsoundsource.loop = true;
-        if (walkingsoundsource.clip != walkingclip)
+        walkingsoundsource.loop = false;
+        if (walkingsoundsource.isPlaying&&walkingsoundsource.clip==sprintingclip)
         {
-            walkingsoundsource.clip = walkingclip;
-            walkingsoundsource.timeSamples = Mathf.RoundToInt(walkingsoundsource.timeSamples * 1.5f);
+            SprintingSoundTime = walkingsoundsource.timeSamples;
+            walkingsoundsource.Stop();
         }
     }
 
@@ -249,7 +256,7 @@ public class Player : Entity
                 lastparry = Time.time;
             }
         }
-        
+
     }
 
 
@@ -264,7 +271,7 @@ public class Player : Entity
         return animator.GetCurrentAnimatorStateInfo(1).IsName("Parry");
     }
 
-    public override void TakeDamage(float damage, Vector3 source, Entity attacker, float pushstrength, DamageType type, float StunTime=0)
+    public override void TakeDamage(float damage, Vector3 source, Entity attacker, float pushstrength, DamageType type, float StunTime = 0)
     {
         float currentincomingdamage = amuletManager.GetDamageDecrease(damage);
         //print(currentincomingdamage);
@@ -278,22 +285,22 @@ public class Player : Entity
 
             }
             else*/
-                OnDodge();
+            OnDodge();
             return;
         }
-        if (attacker!=null&&isparrying() && type!=DamageType.Unparriable)
+        if (attacker != null && isparrying() && type != DamageType.Unparriable)
         {
             if (type == DamageType.Projectile) return;
-            OnParry(currentincomingdamage, attacker,pushstrength, StunTime);
+            OnParry(currentincomingdamage, attacker, pushstrength, StunTime);
             return;
         }
         else
-            base.TakeDamage(currentincomingdamage, source,attacker, pushstrength,type, StunTime);
+            base.TakeDamage(currentincomingdamage, source, attacker, pushstrength, type, StunTime);
     }
-    private void OnParry(float currentincomingdamage, Entity source, float pushstrength,float StunTime)
+    private void OnParry(float currentincomingdamage, Entity source, float pushstrength, float StunTime)
     {
-        lastparry=-parrycooldown;
-        source.TakeDamage(0,transform.position,this,5,DamageType.Normal,StunTime);
+        lastparry = -parrycooldown;
+        source.TakeDamage(0, transform.position, this, 5, DamageType.Normal, StunTime);
     }
 
     void OnDodge()
@@ -308,7 +315,7 @@ public class Player : Entity
                 InventoryManager.instance.RemoveItem("Grenade");
                 DoGrenadeThrow();
             }
-            
+
         }
     }
 
@@ -369,7 +376,7 @@ public class Player : Entity
 
 
 
-        IEnumerator MeleeAttackLoop(float secondstowait)
+    IEnumerator MeleeAttackLoop(float secondstowait)
     {
         yield return new WaitForSeconds(0.4f);
         float starttime = Time.time;
@@ -395,23 +402,23 @@ public class Player : Entity
         }
     }
 
-    IEnumerator DodgeLoop (float secondstowait, Vector2 Direction)
+    IEnumerator DodgeLoop(float secondstowait, Vector2 Direction)
     {
-        IsDodging=true;
+        IsDodging = true;
         float newdodgedistance = DodgeDistance;
         float starttime = Time.time;
         Vector3 startposition = transform.position;
         float timewasted = 0;
 
-        Ray ray = new Ray(startposition, new Vector3(Direction.x,0,Direction.y));
+        Ray ray = new Ray(startposition, new Vector3(Direction.x, 0, Direction.y));
         RaycastHit hit;
-        bool ishit = Physics.Raycast(ray,out hit,newdodgedistance);
+        bool ishit = Physics.Raycast(ray, out hit, newdodgedistance);
         if (ishit)
         {
             //newdodgedistance = ((hit.point - (ray.direction * 0.5f)) - ray.origin).magnitude;
             if (hit.distance < 0.5) newdodgedistance = 0;
             else
-                newdodgedistance = ((hit.point - (ray.direction*.7f)) - ray.origin).magnitude;
+                newdodgedistance = ((hit.point - (ray.direction * .7f)) - ray.origin).magnitude;
         }
         //print(newdodgedistance);
         if (newdodgedistance == 0)
@@ -419,20 +426,20 @@ public class Player : Entity
             DodgeStop();
             yield break;
         }
-        animator.SetFloat("dodgeSpeedMultiplier", 1/(DodgeTime*newdodgedistance/DodgeDistance));
+        animator.SetFloat("dodgeSpeedMultiplier", 1 / (DodgeTime * newdodgedistance / DodgeDistance));
         secondstowait = secondstowait * newdodgedistance / DodgeDistance;
         Vector3 newdir = new Vector3(Direction.x, 0, Direction.y).normalized;
-        Vector3 debugprevpos=Vector3.zero;
+        Vector3 debugprevpos = Vector3.zero;
         //print(" dodge will last " + secondstowait.ToString() + " seconds");
         while (timewasted < secondstowait)
         {
             if (!IsDodging) break;
-            transform.position = Vector3.Lerp(startposition, newdir*newdodgedistance+ startposition, timewasted/secondstowait);
-/*            if (debugprevpos == transform.position && timewasted > 0)
-            {
-                break;
-            }
-            debugprevpos = transform.position;*/
+            transform.position = Vector3.Lerp(startposition, newdir * newdodgedistance + startposition, timewasted / secondstowait);
+            /*            if (debugprevpos == transform.position && timewasted > 0)
+                        {
+                            break;
+                        }
+                        debugprevpos = transform.position;*/
             timewasted += Time.deltaTime;
             yield return new WaitForEndOfFrame();
         }
@@ -441,7 +448,7 @@ public class Player : Entity
     }
     void ReloadDodge()
     {
-        DodgeReady=true;
+        DodgeReady = true;
     }
 
     void DodgeStart(float secondstowait, Vector2 Direction)
@@ -459,7 +466,7 @@ public class Player : Entity
         StopCoroutine("DodgeLoop");
         EndDodge();
     }
-    
+
     public void EndDodge()
     {
         IsDodging = false;
