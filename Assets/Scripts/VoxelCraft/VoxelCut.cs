@@ -165,10 +165,10 @@ public class VoxelCut : MonoBehaviour
         }
     }
 
-
+    public bool cuttingallowed = true;
     void Update()
     {
-        if (!Submitted)
+        if (!Submitted&&cuttingallowed)
         {
             if (Input.GetMouseButton(0))
             {
