@@ -223,6 +223,8 @@ public class GameManager: MonoBehaviour
         if (sceneName == "MainGeneration")
         {
             Player.ChangeBobrPosition(GameObject.FindGameObjectWithTag("LiftEnter").transform);
+            CameraFollow.PanCamera();
+
         }
         Instance.ChangeState(scenestate);
     }
