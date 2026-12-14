@@ -9,6 +9,7 @@ public class openbloknot : MonoBehaviour
     [SerializeField] float toggleDistance;
 
     [SerializeField] Trigger callbackfunctiontocall;
+    private bool isActive = false;
 
 
     private void Start()
@@ -18,18 +19,17 @@ public class openbloknot : MonoBehaviour
 
     private void Update()
     {
-        if(Vector3.Distance(Player.player.transform.position, transform.position) <= toggleDistance)
+        if(Input.GetKeyDown(KeyCode.E) && Vector3.Distance(Player.player.transform.position, transform.position) <= toggleDistance)
         {
-            if (!toggleenabled.activeSelf)
+            isActive = !isActive;
+            toggleenabled.SetActive(isActive);
+            if (isActive)
             {
-                toggleenabled.SetActive(true);
+                Time.timeScale = 0f;
             }
-        }
-        else
-        {
-            if (toggleenabled.activeSelf)
+            else
             {
-                toggleenabled.SetActive(false);
+                Time.timeScale = 1f;
             }
         }
     }
