@@ -31,8 +31,6 @@ public class DialogueBox : MonoBehaviour
     {
         
         audioSource = GetComponent<AudioSource>();
-        if (instance)
-            Debug.LogError("Упс");
         instance = this;
         callbackactions = new Stack<Action>();
     }
