@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 5604647404155423791}
   serializedVersion: 2
   m_LocalRotation: {x: 0.24553026, y: -0.5978429, z: 0.1963583, w: 0.73738885}
-  m_LocalPosition: {x: 2.4867382, y: 3.213502, z: -9.88263}
+  m_LocalPosition: {x: 120, y: 3.213502, z: 20}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -98,9 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9e53eb38d99d3f4d918001a25866414, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  player: {fileID: 0}
   offset: {x: 0, y: 0}
-  RotationalOffset: {x: 0, y: 0, z: 0}
   Speed: 10
 --- !u!114 &8978233678786012487
 MonoBehaviour:
