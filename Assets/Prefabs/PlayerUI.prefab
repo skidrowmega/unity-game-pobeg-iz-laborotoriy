@@ -1542,7 +1542,6 @@ MonoBehaviour:
   emptybackground: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   MainText: {fileID: 765868982537288560}
   exitButton: {fileID: 51577791219492433}
-  debug: 0
 --- !u!1 &3164702205860588547
 GameObject:
   m_ObjectHideFlags: 0
@@ -2592,6 +2591,7 @@ MonoBehaviour:
   slotsParent: {fileID: 5367964138226828315}
   inventorydimensions: {x: 5, y: 2}
   pickupRadius: 1
+  AllowUse: 1
 --- !u!1 &4860555035558213738
 GameObject:
   m_ObjectHideFlags: 0
@@ -3456,7 +3456,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4681199750200668583
 RectTransform:
   m_ObjectHideFlags: 0
