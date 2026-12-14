@@ -416,6 +416,7 @@ MonoBehaviour:
     durabilityDecrease: 0
     RicochetCount: 0
     IsUsable: 0
+  audioSource: {fileID: 8399074600849455542}
 --- !u!114 &5619458574698274970
 MonoBehaviour:
   m_ObjectHideFlags: 0
