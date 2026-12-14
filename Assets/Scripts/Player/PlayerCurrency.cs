@@ -8,7 +8,7 @@ public class PlayerCurrency : MonoBehaviour
 
     [SerializeField] int Currency=0;
 
-    public static PlayerCurrency instance;
+    public static PlayerCurrency instance { get; private set; }
     public Text AssosiatedTextbox;
 
     private void Awake()
@@ -51,6 +51,10 @@ public class PlayerCurrency : MonoBehaviour
         if (AssosiatedTextbox)
         {
             AssosiatedTextbox.text=Currency.ToString();
+        }
+        else
+        {
+
         }
     }
 }
