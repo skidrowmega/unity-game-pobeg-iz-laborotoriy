@@ -26,10 +26,13 @@ public abstract class Projectile : MonoBehaviour
     }
     public virtual void HitEntity(Entity target)
     {
-        if (Shooter&&!target.CompareTag(Shooter.tag))
+        if (Shooter)
         {
-            Destroy(gameObject);
-            target.TakeDamage(damage, target.transform.position - direction, Shooter, PushStrength, damageType);
+            if (!target.CompareTag(Shooter.tag))
+            {
+                Destroy(gameObject);
+                target.TakeDamage(damage, target.transform.position - direction, Shooter, PushStrength, damageType);
+            }
         }
         else
         {
