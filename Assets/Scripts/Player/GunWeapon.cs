@@ -1,5 +1,3 @@
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 
 public class GunWeapon : WeaponRanged
@@ -17,10 +15,10 @@ public class GunWeapon : WeaponRanged
     }
 
 
-    AudioSource audioSource;
+    [SerializeField] AudioSource audioSource;
     private void Awake()
     {
-        audioSource=GetComponent<AudioSource>();
+        //audioSource=GetComponent<AudioSource>();
     }
 
     protected override void OnBreak()
