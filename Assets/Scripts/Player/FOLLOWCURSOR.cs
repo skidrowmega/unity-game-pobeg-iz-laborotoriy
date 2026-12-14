@@ -17,12 +17,26 @@ public class FOLLOWCURSOR : MonoBehaviour
     }
     void Update()
     {
+        MoveCursor();
+    }
+
+    private void MoveCursor()
+    {
         RaycastHit hit;
         int layermask = 1 << 9;
-        Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit, 100,layermask);
+        Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit, 100, layermask);
         if (hit.collider)
             transform.position = new Vector3(hit.point.x, StartingY, hit.point.z);
-        if ( Player.player.currentgun.IsUsable && Input.GetMouseButton(1))
+        if(!Player.player.isRun)DrawLine();
+        else
+        {
+            HideLine();
+        }
+    }
+
+    private void DrawLine()
+    {
+        if (Player.player.currentgun.IsUsable && Input.GetMouseButton(1))
         {
             if (!linerenderer.enabled)
                 linerenderer.enabled = true;
@@ -31,6 +45,11 @@ public class FOLLOWCURSOR : MonoBehaviour
             linerenderer.SetPosition(1, newposition);
         }
         else
-            linerenderer.enabled = false;
+            HideLine();
+    }
+
+    private void HideLine()
+    {
+        linerenderer.enabled = false;
     }
 }

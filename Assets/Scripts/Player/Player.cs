@@ -40,7 +40,7 @@ public class Player : Entity
 
 
     [HideInInspector] public float baseSpeed;
-    private bool isRun = false;
+    public bool isRun = false;
 
     private void Awake()
     {
