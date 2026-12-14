@@ -26,11 +26,17 @@ public abstract class Projectile : MonoBehaviour
     }
     public virtual void HitEntity(Entity target)
     {
-        if (target.tag != Shooter.tag)
+        if (Shooter&&!target.CompareTag(Shooter.tag))
         {
+            Destroy(gameObject);
             target.TakeDamage(damage, target.transform.position - direction, Shooter, PushStrength, damageType);
+        }
+        else
+        {
+            target.TakeDamage(damage, target.transform.position - direction, null, PushStrength, damageType);
             Destroy(gameObject);
         }
+        
     }
 
     public virtual void HitObject(Collider target)
@@ -54,7 +60,13 @@ public abstract class Projectile : MonoBehaviour
                 {
                     direction *= -1;
                     Shooter = player;
-                }else HitEntity(player);
+                }
+                if (player.IsDodging)
+                {
+                    //print("DODGED A BULLET!");
+                    return;
+                }
+                else HitEntity(player);
             }
             else
                 HitEntity(target);
