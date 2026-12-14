@@ -52,6 +52,14 @@ public class GameManager: MonoBehaviour
         if(!debug)DontDestroyOnLoad(gameObject);
         if(!debug)DontDestroyOnLoad(Instantiate(craftManager,new Vector3(0,-100,0),Quaternion.identity));
         GameTime = 0f;
+
+        if (!debug)
+        {
+            activeBobr = Instantiate(bobr);
+            Animator animator = activeBobr.GetComponentInChildren<Animator>();
+            if (animator != null) animator.SetBool("isMainmenu", true);
+        }
+
     }
 
     private void Start()
@@ -64,10 +72,6 @@ public class GameManager: MonoBehaviour
         
         if (!debug)
         {
-            activeBobr = Instantiate(bobr);
-            Animator animator = activeBobr.GetComponentInChildren<Animator>();
-            if (animator != null) animator.SetBool("isMainmenu", true);
-
             DontDestroyOnLoad(activeBobr);
             DontDestroyOnLoad(Instantiate(minimapCamera, new Vector3(0, 17, 0), Quaternion.LookRotation(Vector3.down)));
             LoadScene("MainMenuScene", GameState.MainMenu);
@@ -223,7 +227,10 @@ public class GameManager: MonoBehaviour
         if (sceneName == "MainGeneration")
         {
             Player.ChangeBobrPosition(GameObject.FindGameObjectWithTag("LiftEnter").transform);
-            CameraFollow.PanCamera();
+            foreach( CameraFollow cam in Resources.FindObjectsOfTypeAll<CameraFollow>())
+            {
+                cam.instantpan();
+            }
 
         }
         Instance.ChangeState(scenestate);
